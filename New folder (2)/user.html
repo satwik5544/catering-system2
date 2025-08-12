@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Dashboard - Catering</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>User Dashboard</h1>
+    <div id="errorBanner" class="banner error" style="display:none;"></div>
+
+    <div class="card">
+      <h2>Products</h2>
+      <div id="productList">Loading...</div>
+    </div>
+
+    <div class="card">
+      <h2>Your Cart</h2>
+      <div id="cartList">Cart empty</div>
+      <p>Total: ₹<span id="cartTotal">0.00</span></p>
+      <button id="placeOrderBtn">Place Order</button>
+    </div>
+
+    <div class="card">
+      <h2>Your Orders</h2>
+      <div id="orderList">Loading...</div>
+    </div>
+
+    <button id="logoutBtn" class="logout">Logout</button>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

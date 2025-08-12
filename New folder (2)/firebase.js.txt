@@ -1,0 +1,68 @@
+// firebase.js
+// ✅ Firebase compat version — works with your current HTML and app.js
+
+// Your actual Firebase config
+const firebaseConfig = {
+  apiKey: "AIzaSyAQ-PaAoSmdDgkzA4h0enmllY9fkHYNBGk",
+  authDomain: "catering-and-reserve-sys-95bb7.firebaseapp.com",
+  projectId: "catering-and-reserve-sys-95bb7",
+  storageBucket: "catering-and-reserve-sys-95bb7.appspot.com",
+  messagingSenderId: "458012327857",
+  appId: "1:458012327857:web:7d1587744222989bec4790",
+  measurementId: "G-JRF5BQV40F"
+};
+
+// Simple config validator
+function isValidConfig(cfg) {
+  if (!cfg || typeof cfg !== "object") return false;
+  const required = ["apiKey", "authDomain", "projectId", "appId"];
+  return required.every(k => cfg[k] && !cfg[k].includes("REPLACE_WITH"));
+}
+
+(function initFirebase() {
+  try {
+    if (!isValidConfig(firebaseConfig)) {
+      showBanner("Firebase configuration is missing or invalid. Please update firebase.js with your project's config.");
+      window.__FIREBASE_INITIALIZED__ = false;
+      return;
+    }
+
+    // Initialize Firebase (compat)
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+      console.info("Firebase initialized successfully.");
+    }
+
+    // Attach global references for app.js
+    window.auth = firebase.auth();
+    window.db = firebase.firestore();
+    window.__FIREBASE_INITIALIZED__ = true;
+
+  } catch (err) {
+    console.error("Failed to initialize Firebase:", err);
+    showBanner("Failed to initialize Firebase — check console for details.");
+    window.__FIREBASE_INITIALIZED__ = false;
+  }
+})();
+
+// Helper to show a message banner on the page
+function showBanner(msg) {
+  const banner = document.getElementById("errorBanner");
+  if (banner) {
+    banner.style.display = "block";
+    banner.textContent = msg;
+  }
+}
+
+// Simple logging helper used throughout the app
+window.appLog = function (action, details = {}) {
+  const entry = { action, details, ts: new Date().toISOString() };
+  console.log("[APP LOG]", entry);
+
+  // Store logs in Firestore (non-blocking)
+  if (window.__FIREBASE_INITIALIZED__ && window.db) {
+    window.db.collection("logs").add(entry).catch(e => {
+      console.warn("Failed to write app log to Firestore:", e);
+    });
+  }
+};
